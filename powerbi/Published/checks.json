@@ -1,0 +1,87 @@
+[
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [On-time rate], \"m1\", [Flights scheduled], \"m2\", [Cancellation rate], \"m3\", [Mean delay minutes], \"m4\", [On-time arrivals], \"m5\", [Measured arrivals], \"m6\", [Cancelled flights], \"m7\", [Delay minutes], \"m8\", [Diverted flights], \"m9\", [Late arrivals], \"m10\", [Origin airports], \"m11\", [Reporting carriers]))",
+    "expected": [
+      0.7593886213525706,
+      547271.0,
+      0.03725576542517327,
+      19.20036736014618,
+      398960.0,
+      525370.0,
+      20389.0,
+      10087297.0,
+      1512.0,
+      126410.0,
+      334.0,
+      15.0
+    ]
+  },
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [On-time rate], \"m1\", [Flights scheduled], \"m2\", [Cancellation rate], \"m3\", [Mean delay minutes], \"m4\", [On-time arrivals], \"m5\", [Measured arrivals], \"m6\", [Cancelled flights], \"m7\", [Delay minutes], \"m8\", [Diverted flights], \"m9\", [Late arrivals], \"m10\", [Origin airports], \"m11\", [Reporting carriers]), Axis1[Date] = DATE(2024,1,7))",
+    "expected": [
+      0.712703224028658,
+      18812.0,
+      0.03295768658303211,
+      20.092807936070542,
+      12932.0,
+      18145.0,
+      620.0,
+      364584.0,
+      47.0,
+      5213.0,
+      327.0,
+      15.0
+    ]
+  },
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [On-time rate], \"m1\", [Flights scheduled], \"m2\", [Cancellation rate], \"m3\", [Mean delay minutes], \"m4\", [On-time arrivals], \"m5\", [Measured arrivals], \"m6\", [Cancelled flights], \"m7\", [Delay minutes], \"m8\", [Diverted flights], \"m9\", [Late arrivals], \"m10\", [Origin airports], \"m11\", [Reporting carriers]), Axis2[Carrier] = \"OO\")",
+    "expected": [
+      0.7586614027967383,
+      56814.0,
+      0.041961488365543705,
+      24.286628786481202,
+      41124.0,
+      54206.0,
+      2384.0,
+      1316481.0,
+      224.0,
+      13082.0,
+      236.0,
+      1.0
+    ]
+  },
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [On-time rate], \"m1\", [Flights scheduled], \"m2\", [Cancellation rate], \"m3\", [Mean delay minutes], \"m4\", [On-time arrivals], \"m5\", [Measured arrivals], \"m6\", [Cancelled flights], \"m7\", [Delay minutes], \"m8\", [Diverted flights], \"m9\", [Late arrivals], \"m10\", [Origin airports], \"m11\", [Reporting carriers]), Axis3[Origin] = \"BNA\")",
+    "expected": [
+      0.7578347578347578,
+      7556.0,
+      0.06908417151932239,
+      22.142022792022793,
+      5320.0,
+      7020.0,
+      522.0,
+      155437.0,
+      14.0,
+      1700.0,
+      1.0,
+      14.0
+    ]
+  },
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [On-time rate], \"m1\", [Flights scheduled], \"m2\", [Cancellation rate], \"m3\", [Mean delay minutes], \"m4\", [On-time arrivals], \"m5\", [Measured arrivals], \"m6\", [Cancelled flights], \"m7\", [Delay minutes], \"m8\", [Diverted flights], \"m9\", [Late arrivals], \"m10\", [Origin airports], \"m11\", [Reporting carriers]), Axis4[Day] = \"1 Mon\")",
+    "expected": [
+      0.7503586468601046,
+      91299.0,
+      0.049956735561178106,
+      22.601659030959322,
+      64858.0,
+      86436.0,
+      4561.0,
+      1953597.0,
+      302.0,
+      21578.0,
+      331.0,
+      15.0
+    ]
+  }
+]

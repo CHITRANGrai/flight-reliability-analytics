@@ -1,0 +1,18 @@
+table 'Axis4'
+	lineageTag: aa031c91-3d1a-5792-afbf-b67ef31d25f8
+
+	column 'Day'
+		dataType: string
+		lineageTag: 37dd5e31-e22e-5c8a-aeb6-40e19e37ab90
+		summarizeBy: none
+		sourceColumn: Day
+
+	partition 'Axis4' = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\Users\angry\Downloads\analytics-portfolio\flight-reliability-analytics\powerbi\Published\csv\Axis4.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"Day", type text}}, "en-US")
+			in
+				Typed

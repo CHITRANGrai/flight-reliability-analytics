@@ -1,0 +1,37 @@
+// Chitrang | Activity table | Add one measure at a time
+
+// On-time rate • display: 0.00% • full sample: 0.759389
+On-time rate = DIVIDE([On-time arrivals], [Measured arrivals])
+
+// Flights scheduled • display: #,0 • full sample: 547,271.000000
+Flights scheduled = SUM(Activity[Scheduled])
+
+// Cancellation rate • display: 0.00% • full sample: 0.037256
+Cancellation rate = DIVIDE([Cancelled flights], [Flights scheduled])
+
+// Mean delay minutes • display: #,0.00 • full sample: 19.200367
+Mean delay minutes = DIVIDE([Delay minutes], [Measured arrivals])
+
+// On-time arrivals • display: #,0 • full sample: 398,960.000000
+On-time arrivals = SUM(Activity[Punctual])
+
+// Measured arrivals • display: #,0 • full sample: 525,370.000000
+Measured arrivals = SUM(Activity[Completed])
+
+// Cancelled flights • display: #,0 • full sample: 20,389.000000
+Cancelled flights = SUM(Activity[Cancellations])
+
+// Delay minutes • display: #,0 • full sample: 10,087,297.000000
+Delay minutes = SUM(Activity[Minutes])
+
+// Diverted flights • display: #,0 • full sample: 1,512.000000
+Diverted flights = SUM(Activity[Diversions])
+
+// Late arrivals • display: #,0 • full sample: 126,410.000000
+Late arrivals = SUM(Activity[Delayed])
+
+// Origin airports • display: #,0 • full sample: 334.000000
+Origin airports = DISTINCTCOUNT(Activity[Origin])
+
+// Reporting carriers • display: #,0 • full sample: 15.000000
+Reporting carriers = DISTINCTCOUNT(Activity[Carrier])

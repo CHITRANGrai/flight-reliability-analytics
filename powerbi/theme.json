@@ -1,0 +1,13 @@
+{
+  "name": "US flight reliability",
+  "dataColors": [
+    "#4E438F",
+    "#c55934",
+    "#4C7890",
+    "#9B7798",
+    "#64A897"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#182D38",
+  "tableAccent": "#4E438F"
+}

@@ -1,0 +1,19 @@
+table 'Axis1'
+	lineageTag: d073e653-5bd8-583a-9144-01a4fa94e9d3
+
+	column 'Date'
+		dataType: dateTime
+		lineageTag: 9fb333e5-33e3-5505-9b17-fcd3bec267b5
+		summarizeBy: none
+		sourceColumn: Date
+		formatString: yyyy-MM-dd
+
+	partition 'Axis1' = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\Users\angry\Downloads\analytics-portfolio\flight-reliability-analytics\powerbi\Published\csv\Axis1.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"Date", type date}}, "en-US")
+			in
+				Typed

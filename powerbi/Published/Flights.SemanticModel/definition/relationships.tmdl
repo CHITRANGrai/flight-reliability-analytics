@@ -1,0 +1,15 @@
+relationship d1ab8818-7bde-5a39-940a-7d50802b9db1
+	fromColumn: Activity.'Date'
+	toColumn: Axis1.'Date'
+
+relationship 68c0a0ea-96e8-5107-b2f4-ed089dd17f88
+	fromColumn: Activity.'Carrier'
+	toColumn: Axis2.'Carrier'
+
+relationship 236f2ae5-ec80-5411-bcd1-ad4eca8e3cab
+	fromColumn: Activity.'Origin'
+	toColumn: Axis3.'Origin'
+
+relationship 4dfdfa3c-7eab-51f7-bedc-cefceb1c3375
+	fromColumn: Activity.'Day'
+	toColumn: Axis4.'Day'

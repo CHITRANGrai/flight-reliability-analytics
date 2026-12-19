@@ -1,0 +1,133 @@
+table 'Activity'
+	lineageTag: 733922d4-aa13-54d7-823d-fe9acb7c6cda
+
+	measure 'On-time rate' = DIVIDE([On-time arrivals], [Measured arrivals])
+		formatString: 0.00%
+		lineageTag: 8477be6b-5230-5d28-8dc4-59e4c87e13db
+
+	measure 'Flights scheduled' = SUM(Activity[Scheduled])
+		formatString: #,0
+		lineageTag: 02f10a07-de1b-58ec-ae38-a5b25ed6b119
+
+	measure 'Cancellation rate' = DIVIDE([Cancelled flights], [Flights scheduled])
+		formatString: 0.00%
+		lineageTag: e7354a31-4366-58a2-bf20-30119363cf37
+
+	measure 'Mean delay minutes' = DIVIDE([Delay minutes], [Measured arrivals])
+		formatString: #,0.00
+		lineageTag: 2ecd902e-a9b4-51cf-876f-13ec97bfd01d
+
+	measure 'On-time arrivals' = SUM(Activity[Punctual])
+		formatString: #,0
+		lineageTag: 296cfd8f-3a0d-5682-be25-ab02254d3374
+
+	measure 'Measured arrivals' = SUM(Activity[Completed])
+		formatString: #,0
+		lineageTag: 180a4349-a80c-59a0-8033-603f51c90b6c
+
+	measure 'Cancelled flights' = SUM(Activity[Cancellations])
+		formatString: #,0
+		lineageTag: 76907090-6132-5f62-b315-9e2e17382268
+
+	measure 'Delay minutes' = SUM(Activity[Minutes])
+		formatString: #,0
+		lineageTag: 262c7e60-acc3-579f-9c27-b4b80f7be0b3
+
+	measure 'Diverted flights' = SUM(Activity[Diversions])
+		formatString: #,0
+		lineageTag: 1ede40f3-b3cc-59d6-8cc9-5dea2fc660d9
+
+	measure 'Late arrivals' = SUM(Activity[Delayed])
+		formatString: #,0
+		lineageTag: 4affc781-a401-5626-9ad4-ce7da053268f
+
+	measure 'Origin airports' = DISTINCTCOUNT(Activity[Origin])
+		formatString: #,0
+		lineageTag: 63df5d07-7332-5c96-9348-41ba323862f9
+
+	measure 'Reporting carriers' = DISTINCTCOUNT(Activity[Carrier])
+		formatString: #,0
+		lineageTag: 50d6fad6-9cea-5d39-9d5f-a7a1f63c6ad6
+
+	column 'Service'
+		dataType: string
+		lineageTag: 628afbba-5ab7-55b2-a9f5-fac5a86d0b7b
+		summarizeBy: none
+		sourceColumn: Service
+
+	column 'Date'
+		dataType: dateTime
+		lineageTag: 21e8a8cb-df95-55dc-b915-6b7ee64ddce1
+		summarizeBy: none
+		sourceColumn: Date
+		formatString: yyyy-MM-dd
+
+	column 'Carrier'
+		dataType: string
+		lineageTag: dee61ee1-cb9e-5819-9801-863a93bb223b
+		summarizeBy: none
+		sourceColumn: Carrier
+
+	column 'Origin'
+		dataType: string
+		lineageTag: aa2cc77e-d7e5-5550-95dc-7a952504f689
+		summarizeBy: none
+		sourceColumn: Origin
+
+	column 'Scheduled'
+		dataType: int64
+		lineageTag: f469e6cc-de03-57e3-9154-08e5feb42e53
+		summarizeBy: none
+		sourceColumn: Scheduled
+
+	column 'Completed'
+		dataType: int64
+		lineageTag: 087834e5-b4b9-5e8f-800b-e7f2376908ac
+		summarizeBy: none
+		sourceColumn: Completed
+
+	column 'Punctual'
+		dataType: int64
+		lineageTag: 00666651-5439-50a3-ac76-62c1da97f2bd
+		summarizeBy: none
+		sourceColumn: Punctual
+
+	column 'Delayed'
+		dataType: int64
+		lineageTag: 113a8714-eb48-5fcd-85c2-c4b603315036
+		summarizeBy: none
+		sourceColumn: Delayed
+
+	column 'Cancellations'
+		dataType: int64
+		lineageTag: 70e0a325-ae05-550d-9f69-2fff82ad3f01
+		summarizeBy: none
+		sourceColumn: Cancellations
+
+	column 'Diversions'
+		dataType: int64
+		lineageTag: 89190ee1-8dc3-5645-8c6b-b92c87a2b418
+		summarizeBy: none
+		sourceColumn: Diversions
+
+	column 'Minutes'
+		dataType: int64
+		lineageTag: 0e8f7193-0d6d-5cfa-992f-9420f314df53
+		summarizeBy: none
+		sourceColumn: Minutes
+
+	column 'Day'
+		dataType: string
+		lineageTag: 87f49fa6-2f7e-5816-a126-e42e21284fff
+		summarizeBy: none
+		sourceColumn: Day
+
+	partition 'Activity' = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\Users\angry\Downloads\analytics-portfolio\flight-reliability-analytics\powerbi\Published\csv\Activity.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"Service", type text}, {"Date", type date}, {"Carrier", type text}, {"Origin", type text}, {"Scheduled", Int64.Type}, {"Completed", Int64.Type}, {"Punctual", Int64.Type}, {"Delayed", Int64.Type}, {"Cancellations", Int64.Type}, {"Diversions", Int64.Type}, {"Minutes", Int64.Type}, {"Day", type text}}, "en-US")
+			in
+				Typed
